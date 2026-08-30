@@ -1,0 +1,78 @@
+services:
+  pg-a:
+    image: postgres:16-alpine
+    container_name: ch-pg-a
+    ports: ["5433:5432"]
+    environment:
+      POSTGRES_USER: ch
+      POSTGRES_PASSWORD: ch
+      POSTGRES_DB: ch
+    volumes:
+      - pg-a-data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ch -d ch"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  pg-b:
+    image: postgres:16-alpine
+    container_name: ch-pg-b
+    ports: ["5434:5432"]
+    environment:
+      POSTGRES_USER: ch
+      POSTGRES_PASSWORD: ch
+      POSTGRES_DB: ch
+    volumes:
+      - pg-b-data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ch -d ch"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  pg-c:
+    image: postgres:16-alpine
+    container_name: ch-pg-c
+    ports: ["5435:5432"]
+    environment:
+      POSTGRES_USER: ch
+      POSTGRES_PASSWORD: ch
+      POSTGRES_DB: ch
+    volumes:
+      - pg-c-data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ch -d ch"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  pg-d:
+    image: postgres:16-alpine
+    container_name: ch-pg-d
+    ports: ["5436:5432"]
+    environment:
+      POSTGRES_USER: ch
+      POSTGRES_PASSWORD: ch
+      POSTGRES_DB: ch
+    volumes:
+      - pg-d-data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ch -d ch"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  pg-a-data:
+  pg-b-data:
+  pg-c-data:
+  pg-d-data:

@@ -1,0 +1,4 @@
+{
+  "nodes": ["pg-a", "pg-b", "pg-c"],
+  "vnodeCount": 150
+}
